@@ -1,9 +1,8 @@
 /* ============================================================
    pricing.css — sección de precios (PricingSection.astro)
    Solo lo que Tailwind no cubre bien: el degradado de la palabra
-   gigante, el hilo del que cuelgan las tarjetas, el balanceo, los
-   materiales de las tarjetas (cristal claro de iOS en reposo →
-   esmerilado de One UI al pasar el ratón) y el halo de fondo. Los
+   gigante, el hilo del que cuelgan las tarjetas, el balanceo de
+   llegada, el acabado de las tarjetas y el halo de fondo. Los
    colores salen siempre de variables.css. Se importa desde
    index.css.
    ============================================================ */
@@ -47,107 +46,117 @@
   background: linear-gradient(rgba(47, 91, 65, 0), var(--color-forest));
 }
 
-/* Balanceo: cada tarjeta oscila como un péndulo desde el punto donde
-   la sujeta el hilo, con un desfase para que no se muevan a la vez. */
+/* Balanceo de llegada: la tarjeta oscila como un péndulo al aparecer y se
+   detiene del todo. No debe quedarse en bucle ni con un giro puesto: un texto
+   girado se dibuja remuestreado y se ve borroso. La clase la pone el script
+   de PricingSection.astro. */
 .pricing-sway {
-  transform-origin: top center;
-  animation: pricing-sway 6s ease-in-out infinite;
+  transform-origin: 50% -70px;
 }
 
-.pricing-sway:nth-child(2) {
-  animation-delay: -3s;
+.pricing-sway.is-arriving {
+  animation: pricing-sway 2.4s ease-in-out;
+}
+
+.pricing-sway.is-arriving:nth-child(2) {
+  animation-delay: 0.12s;
 }
 
 @keyframes pricing-sway {
-  0%,
-  100% {
-    transform: rotate(-0.6deg);
+  0% {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(0.6deg);
+  18% {
+    transform: rotate(-1.6deg);
+  }
+  42% {
+    transform: rotate(1deg);
+  }
+  64% {
+    transform: rotate(-0.5deg);
+  }
+  84% {
+    transform: rotate(0.18deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }
 
-/* ---------- Tarjetas: cristal claro (iOS) → esmerilado (One UI) ---------- */
+/* ---------- Tarjetas ---------- */
 
-/* Estado normal = material "Clear" de iOS: panel casi transparente, blur
-   mínimo, canto y filos de luz. El paso a esmerilado ocurre al pasar el ratón
-   (ver más abajo). */
+/* Fondos opacos y sin backdrop-filter: así el texto se dibuja directamente a
+   la resolución de la pantalla. */
 .pricing-card {
   position: relative;
   isolation: isolate;
   border-radius: 2.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  -webkit-backdrop-filter: blur(2px) saturate(1.6) brightness(1.05);
-  backdrop-filter: blur(2px) saturate(1.6) brightness(1.05);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1.5px 0 rgba(255, 255, 255, 0.25),
-    inset 0 0 22px rgba(255, 255, 255, 0.12);
+  border: 1px solid;
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.5s ease,
-    border-color 0.5s ease,
-    background-color 0.5s ease,
-    -webkit-backdrop-filter 0.5s ease,
-    backdrop-filter 0.5s ease;
+    background-color 0.5s ease;
 }
 
-/* Reflejo curvo de luz en las esquinas (el ::after del material Clear). */
+/* Reflejo de luz en las esquinas. */
 .pricing-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.35) 0%,
-    transparent 28%,
-    transparent 72%,
-    rgba(255, 255, 255, 0.18) 100%
-  );
   pointer-events: none;
 }
 
-/* Hover: el levante que ya tenía la tarjeta + el material "Blur" de One UI
-   (esmerilado de 36px, saturación 1.15, canto más tenue y su sombra), con el
-   tinte del tono de cada tarjeta avivado al esmerilarse. */
+/* Hover: la tarjeta se levanta. Sin escala, que también difumina el texto. */
 .pricing-card:hover,
 .pricing-card:focus-within {
-  transform: translateY(-8px) scale(1.012);
-  border-color: rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(36px) saturate(1.15);
-  backdrop-filter: blur(36px) saturate(1.15);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.22),
-    0 46px 80px -36px rgba(31, 36, 31, 0.5);
+  transform: translateY(-8px);
 }
 
-/* Tonos. La clara lleva un gris de la paleta para que el cristal se vea y el
-   paso a esmerilado del hover se note (gris → blanco esmerilado); la verde
-   lleva el verde de marca, más cargado porque es el mínimo con el que el texto
-   crema sigue legible sobre un fondo claro. */
 .pricing-card--glass {
-  background-color: rgba(122, 127, 119, 0.2);
+  background-color: #e9ede5;
+  border-color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(75, 79, 73, 0.08),
+    0 14px 32px rgba(31, 36, 31, 0.14);
+}
+
+.pricing-card--glass::after {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0) 32%
+  );
 }
 
 .pricing-card--forest {
   color: var(--color-cream);
-  background-color: rgba(47, 91, 65, 0.82);
+  background-color: var(--color-forest);
+  border-color: #5d8a6d;
+  box-shadow: 0 16px 36px rgba(31, 52, 40, 0.3);
 }
 
-/* Al esmerilarse el tinte se aviva (en One UI el material va más cargado que
-   en el cristal claro), cada tarjeta con su tono. */
+.pricing-card--forest::after {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 32%
+  );
+}
+
 .pricing-card--glass:hover,
 .pricing-card--glass:focus-within {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: #f6f8f3;
+  box-shadow:
+    0 0 0 1px rgba(75, 79, 73, 0.08),
+    0 26px 50px rgba(31, 36, 31, 0.2);
 }
 
 .pricing-card--forest:hover,
 .pricing-card--forest:focus-within {
-  background-color: rgba(47, 91, 65, 0.88);
+  background-color: #2a533b;
+  box-shadow: 0 28px 54px rgba(31, 52, 40, 0.4);
 }
 
 /* ---------- Desplegable "What's included?" ---------- */
@@ -252,9 +261,7 @@
 
 /* Resplandor inferior de la referencia, con el verde de la marca en
    lugar del violeta. Es decorativo: el contenedor de contenido va
-   después en el DOM, así que se pinta por encima. Además es lo que el
-   cristal de las tarjetas difumina: cuanto más sube y más intenso es,
-   más se lee la transparencia de las superficies. */
+   después en el DOM, así que se pinta por encima. */
 .pricing-halo {
   position: absolute;
   inset: auto -10% -26% -10%;
@@ -280,7 +287,7 @@
 /* ---------- Movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .pricing-sway {
+  .pricing-sway.is-arriving {
     animation: none;
   }
 

@@ -10,12 +10,10 @@
  *   - Paleta del sitio: crema / sage / verde de marca / ink. Nada de
  *     violeta, rosa ni amarillo, y sin las fuentes Manrope, Doto ni Poppins
  *     (todo va con SF Pro Display, cargada en fonts.css).
- *   - Tarjetas de cristal: en reposo el material "Clear" de iOS (panel casi
- *     transparente, blur mínimo, canto blanco y filo luminoso) y al pasar el
- *     ratón el material "Blur" de One UI (esmerilado, sombra propia y el
- *     levante que ya tenía). La destacada va en verde de marca con texto
- *     crema y la otra en blanco translúcido; los materiales viven en
- *     src/styles/pricing.css (.pricing-card, --forest / --glass).
+ *   - Tarjetas de fondo opaco, rectas y sin filtros, para que el texto se
+ *     vea nítido. La destacada va en verde de marca con texto crema y la otra
+ *     en gris claro; los acabados viven en src/styles/pricing.css
+ *     (.pricing-card, --forest / --glass).
  *   - La cabecera flotante del original se descarta: la página ya tiene su
  *     propio Navbar.
  *   - El conmutador mensual/anual del original también se descarta: cada
@@ -33,7 +31,7 @@
  * sus textos es editar ese archivo, sin tocar este componente.
  *
  * Lo que Tailwind no cubre bien (degradado de la palabra gigante, hilo de las
- * tarjetas, balanceo, materiales de cristal de las tarjetas y halo de fondo)
+ * tarjetas, balanceo de llegada, acabado de las tarjetas y halo de fondo)
  * vive en src/styles/pricing.css, importado desde index.css.
  *
  * El importe que se pinta es `price.yearly` si existe (los planes con dos
@@ -144,8 +142,8 @@ const { heading, notes, plans } = pricing as PricingData;
                   {plan.price.suffix && (
                     <span
                       class={`ml-1 text-lg font-medium ${toggle(
-                        "text-cream/85",
-                        "text-ink-soft"
+                        "text-cream",
+                        "text-ink"
                       )}`}
                     >
                       {plan.price.suffix}
@@ -156,8 +154,8 @@ const { heading, notes, plans } = pricing as PricingData;
                 {plan.note && (
                   <p
                     class={`mb-6 text-sm ${toggle(
-                      "text-cream/90",
-                      "text-ink-soft"
+                      "text-cream",
+                      "text-ink"
                     )}`}
                   >
                     {plan.note}
@@ -210,9 +208,9 @@ const { heading, notes, plans } = pricing as PricingData;
 
                 <a
                   href={plan.cta.href}
-                  class={`mt-auto inline-flex items-center justify-center rounded-full border px-6 py-3.5 text-sm font-semibold backdrop-blur-sm transition-colors ${toggle(
-                    "border-cream/60 bg-cream/90 text-forest hover:border-cream hover:bg-cream",
-                    "border-forest/30 bg-white/60 text-forest hover:border-forest hover:bg-forest hover:text-cream"
+                  class={`mt-auto inline-flex items-center justify-center rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors ${toggle(
+                    "border-cream bg-cream text-forest hover:bg-sage",
+                    "border-forest/30 bg-white text-forest hover:border-forest hover:bg-forest hover:text-cream"
                   )}`}
                 >
                   {plan.cta.label}
@@ -236,6 +234,25 @@ const { heading, notes, plans } = pricing as PricingData;
 </noscript>
 
 <script>
+  // Balanceo al aparecer, una sola vez; al acabar se retira la clase para que
+  // la tarjeta quede recta y el texto nítido.
+  const arrival = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        arrival.unobserve(target);
+        target.classList.add("is-arriving");
+        target.addEventListener(
+          "animationend",
+          () => target.classList.remove("is-arriving"),
+          { once: true }
+        );
+      }
+    },
+    { threshold: 0.35 }
+  );
+  document.querySelectorAll(".pricing-sway").forEach((el) => arrival.observe(el));
+
   // Solo cambia aria-expanded: la animación la hace pricing.css.
   document
     .querySelectorAll<HTMLButtonElement>("[data-pricing-toggle]")

@@ -1,0 +1,72 @@
+/* ============================================================
+   transition.css — cambio de sección con aspecto de página nueva
+   Lo lanza src/scripts/pageTransition.ts (clase .page-turn).
+   ============================================================ */
+
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.page-turn::view-transition {
+  background: #12291f var(--vt-sky, none) center / cover;
+}
+
+.page-turn::view-transition-group(root) {
+  animation-duration: 1.15s;
+}
+
+.page-turn::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+.page-turn::view-transition-old(root),
+.page-turn::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 1.15s;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+
+.page-turn::view-transition-old(root) {
+  animation-name: page-leave;
+}
+
+.page-turn::view-transition-new(root) {
+  animation-name: page-enter;
+}
+
+@keyframes page-leave {
+  from {
+    transform: none;
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  40% {
+    transform: scale(0.8);
+    clip-path: inset(0 round 28px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  72%,
+  to {
+    transform: translateY(-7%) scale(0.74);
+    clip-path: inset(0 round 28px);
+  }
+}
+
+@keyframes page-enter {
+  from,
+  14% {
+    transform: translateY(105%) scale(0.8);
+    clip-path: inset(0 round 28px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  64% {
+    transform: scale(0.8);
+    clip-path: inset(0 round 28px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}

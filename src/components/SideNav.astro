@@ -1,0 +1,243 @@
+---
+/** Navegación lateral: una regla con una marca por sección. El cabezal verde
+    recorre la regla con el scroll y los nombres salen al acercar el cursor. */
+const items = [
+  { label: "Home", href: "#hero" },
+  { label: "Clients", href: "#clients" },
+  { label: "Services", href: "#pricing" },
+  { label: "Contact", href: "#contact" },
+];
+
+/** 10 marcas finas entre sección y sección. */
+const TICKS = (items.length - 1) * 10 + 1;
+---
+
+<nav class="side-nav" aria-label="Sections" data-side-nav>
+  <div class="side-ticks" aria-hidden="true">
+    {Array.from({ length: TICKS }, (_, n) => <i class:list={{ major: n % 10 === 0 }} />)}
+  </div>
+  <span class="side-head" aria-hidden="true"></span>
+  <ul>
+    {
+      items.map(({ label, href }, i) => (
+        <li style={`--i:${i};--at:${i / (items.length - 1)}`}>
+          <a href={href}>
+            <span>{label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .side-nav {
+    --rail: 15rem;
+    position: fixed;
+    left: 0;
+    top: 50%;
+    z-index: 40;
+    display: none;
+    width: 2.25rem;
+    height: var(--rail);
+    margin-top: calc(var(--rail) / -2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease,
+      visibility 0s 0.6s;
+  }
+
+  /* En móvil no hay margen libre ni cursor: se queda solo el menú superior. */
+  @media (min-width: 48rem) {
+    .side-nav {
+      display: block;
+    }
+  }
+
+  .side-nav.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .side-ticks {
+    position: absolute;
+    inset: 0 auto 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* --near (0-1) lo escribe el script: las marcas crecen junto al cursor. */
+  .side-ticks i {
+    display: block;
+    width: 1.375rem;
+    height: 1px;
+    background: var(--color-ink);
+    --rest: 0.32;
+    opacity: calc(0.45 + 0.45 * var(--near, 0));
+    transform: scaleX(calc(var(--rest) + (1 - var(--rest)) * var(--near, 0)));
+    transform-origin: 0 50%;
+    transition:
+      transform 0.25s ease-out,
+      opacity 0.25s ease-out;
+  }
+
+  .side-ticks i.major {
+    --rest: 0.64;
+  }
+
+  .side-head {
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    width: 1.375rem;
+    height: 3px;
+    margin-top: -1px;
+    background: var(--color-forest);
+    transform: translateY(calc(var(--progress, 0) * var(--rail)));
+  }
+
+  .side-nav ul {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .side-nav li {
+    position: absolute;
+    left: 0;
+    top: calc(var(--at) * 100%);
+  }
+
+  .side-nav a {
+    display: flex;
+    align-items: center;
+    width: 2.25rem;
+    height: 2rem;
+    margin-top: -1rem;
+    padding-left: 2.25rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--color-ink-soft);
+  }
+
+  .side-nav:hover a,
+  .side-nav:focus-within a {
+    width: auto;
+  }
+
+  .side-nav a span {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(253 253 251 / 0.94);
+    box-shadow:
+      inset 0 0 0 1px rgb(167 171 163 / 0.35),
+      0 6px 18px rgb(75 79 73 / 0.08);
+    opacity: 0;
+    transform: translateX(-0.75rem);
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      color 0.2s ease;
+    pointer-events: none;
+  }
+
+  .side-nav:hover a span,
+  .side-nav:focus-within a span {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 45ms), calc(var(--i) * 45ms), 0s, 0s;
+    pointer-events: auto;
+  }
+
+  .side-nav a[aria-current] span {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .side-nav a:hover span {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .side-nav a:focus-visible {
+    outline: none;
+  }
+
+  .side-nav a:focus-visible span {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .side-nav,
+    .side-nav a span,
+    .side-ticks i {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-side-nav]");
+
+  if (nav) {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a"));
+    const ticks = Array.from(nav.querySelectorAll<HTMLElement>(".side-ticks i"));
+    const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash));
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      const y = window.scrollY;
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const starts = sections.map((s) =>
+        s ? Math.min(end, s.getBoundingClientRect().top + y) : 0
+      );
+
+      // El cabezal avanza de marca en marca, a ritmo de cada sección
+      let i = 0;
+      while (i < starts.length - 2 && y >= starts[i + 1]) i++;
+      const span = starts[i + 1] - starts[i] || 1;
+      const part = Math.min(1, Math.max(0, (y - starts[i]) / span));
+      nav.style.setProperty("--progress", String((i + part) / (starts.length - 1)));
+
+      const current = part > 0.6 ? i + 1 : i;
+      links.forEach((a, n) => {
+        if (n === current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      // Sobre el banner sobra: aparece cuando la página ya es clara
+      nav.classList.toggle("is-visible", y > (sections[0]?.offsetHeight ?? 0) * 0.55);
+    };
+
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+
+    const near = (clientY: number | null) => {
+      const box = nav.getBoundingClientRect();
+      ticks.forEach((tick, n) => {
+        const at = box.top + (n / (ticks.length - 1)) * box.height;
+        const d = clientY === null ? 1 : Math.min(1, Math.abs(clientY - at) / 56);
+        tick.style.setProperty("--near", ((1 - d) ** 2).toFixed(3));
+      });
+    };
+    nav.addEventListener("pointermove", (e) => near(e.clientY), { passive: true });
+    nav.addEventListener("pointerleave", () => near(null));
+  }
+</script>
