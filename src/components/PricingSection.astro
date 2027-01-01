@@ -208,9 +208,9 @@ const { heading, notes, plans } = pricing as PricingData;
 
                 <a
                   href={plan.cta.href}
-                  class={`mt-auto inline-flex items-center justify-center rounded-full border px-6 py-3.5 text-body font-semibold transition-colors ${toggle(
-                    "border-cream bg-cream text-forest hover:bg-sage",
-                    "border-forest/30 bg-white text-forest hover:border-forest hover:bg-forest hover:text-cream"
+                  class={`pricing-cta mt-auto inline-flex items-center justify-center rounded-full px-6 py-3.5 text-body font-semibold ${toggle(
+                    "text-cream",
+                    "text-forest"
                   )}`}
                 >
                   {plan.cta.label}
