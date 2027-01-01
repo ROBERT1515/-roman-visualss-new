@@ -30,16 +30,16 @@ const YOUFORM_BASE_URL = "https://app.youform.com";
 const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
 ---
 
-<section id="contact" class="px-6 py-28 sm:px-10 sm:py-36">
+<section id="contact" class="px-g2 py-g6 sm:px-g4 sm:py-g7">
   <div
-    class="relative mx-auto grid max-w-6xl gap-16 sm:grid-cols-2 sm:items-center sm:gap-24"
+    class="relative mx-auto flex max-w-[38.2rem] flex-col gap-g5"
   >
-    <div>
+    <div class="text-center">
       <h2 data-fx-zoom class="font-display text-metal leading-[1.05] text-title font-semibold tracking-tight lg:text-display">
         LET'S WORK
         <span class="block">TOGETHER.</span>
       </h2>
-      <p class="mt-6 max-w-sm text-body leading-relaxed text-ink-soft">
+      <p class="mx-auto mt-g3 max-w-sm text-body leading-relaxed text-balance text-ink-soft">
         For inquiries, project proposals, or collaboration opportunities,
         please reach out via the form.
       </p>
@@ -350,21 +350,15 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
   .youform-panel {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    border-radius: 2rem;
+    gap: var(--spacing-g2);
+    border-radius: var(--spacing-g4);
     border: 1px solid rgba(167, 171, 163, 0.35);
-    padding: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .youform-panel {
-      padding: 1.5rem;
-    }
+    padding: var(--spacing-g3);
   }
 
   /* Hueco del iframe: se recorta al radio interior de la tarjeta */
   .youform-frame {
-    border-radius: 1.25rem;
+    border-radius: var(--spacing-g2);
     overflow: hidden;
     transition: background-color 0.3s ease;
   }

@@ -7,13 +7,10 @@
   "plans": [
     {
       "id": "standard",
-      "name": "30 Sec",
-      "note": "*without voiceover",
-      "price": { "yearly": "1,500", "suffix": "USD" },
-      "featured": false,
+      "name": "30 sec",
+      "price": "$1,500",
+      "suffix": "USD",
       "includes": [
-        "Business analysis",
-        "Creative concept",
         "Scriptwriting",
         "Storyboard",
         "Illustration & animation",
@@ -21,23 +18,22 @@
         "Subtitles",
         "Project files"
       ],
+      "excludes": ["No voiceover"],
       "cta": { "label": "Get Started", "href": "#contact" }
     },
     {
       "id": "pro",
-      "name": "60 Sec",
-      "note": "*with voiceover",
-      "price": { "yearly": "3,500", "suffix": "USD" },
+      "name": "60 sec",
+      "price": "$3,500",
+      "suffix": "USD",
       "featured": true,
+      "extends": "Everything in 30 sec +",
       "includes": [
+        "Voiceover",
         "Business analysis",
         "Creative concept",
-        "Scriptwriting",
-        "Storyboard",
-        "Illustration & animation",
-        "Sound design (SFX & music)",
-        "Subtitles",
-        "Project files"
+        "Animatic preview",
+        "15-sec teaser cut"
       ],
       "cta": { "label": "Get Started", "href": "#contact" }
     }
