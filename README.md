@@ -9,7 +9,7 @@ src/
   layouts/BaseLayout.astro      Head, import de estilos (index.css), meta
   styles/
     variables.css               Variables/tokens (@theme): colores, fuentes
-    fonts.css                   Tipografía del sistema (SF Pro en Apple)
+    fonts.css                   SF Pro en Apple, Inter en el resto
     pricing.css                 Estilos propios de la sección de precios (word, hilo, balanceo)
     index.css                   Une tailwind + variables + fonts + estilos de bloque
   components/
