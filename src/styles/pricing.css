@@ -159,6 +159,46 @@
   box-shadow: 0 28px 54px rgba(31, 52, 40, 0.4);
 }
 
+/* ---------- Botón de la tarjeta ---------- */
+
+/* Sin relleno: toma el color exacto de la tarjeta (también en hover) y solo
+   lo separa de ella la sombra, que no se pinta por dentro del botón. */
+.pricing-cta {
+  --cta-shadow: 31, 36, 31;
+  --cta-near: 0.1;
+  --cta-far: 0.14;
+  box-shadow:
+    0 1px 3px rgba(var(--cta-shadow), var(--cta-near)),
+    0 6px 16px rgba(var(--cta-shadow), var(--cta-far));
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+/* Sobre el verde la sombra necesita más fuerza para verse igual de suave. */
+.pricing-card--forest .pricing-cta {
+  --cta-shadow: 8, 24, 15;
+  --cta-near: 0.28;
+  --cta-far: 0.34;
+}
+
+.pricing-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(var(--cta-shadow), var(--cta-near)),
+    0 12px 24px rgba(var(--cta-shadow), calc(var(--cta-far) * 1.35));
+}
+
+.pricing-cta:active {
+  transform: none;
+  box-shadow: 0 1px 3px rgba(var(--cta-shadow), calc(var(--cta-far) * 1.2));
+}
+
+.pricing-cta:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* ---------- Desplegable "What's included?" ---------- */
 
 .pricing-toggle {
@@ -291,6 +331,7 @@
     animation: none;
   }
 
+  .pricing-cta,
   .pricing-card,
   .pricing-toggle-icon,
   .pricing-toggle-icon::before,
