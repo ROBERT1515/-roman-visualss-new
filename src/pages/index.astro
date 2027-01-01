@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
+import SideNav from "../components/SideNav.astro";
 import Hero from "../components/Hero.astro";
 import LogoBand from "../components/LogoBand.astro";
 import FeaturedWork from "../components/FeaturedWork.astro";
@@ -10,10 +11,8 @@ import Footer from "../components/Footer.astro";
 ---
 
 <BaseLayout title="Ronald | Motion Designer for AI Platforms">
-  <!-- El banner admite fondo a pantalla completa, p. ej.:
-       <Hero bgVideo="/assets/hero.mp4" />  (vídeo en bucle)
-       <Hero bgImage="/assets/hero.gif" />  (imagen o GIF animado) -->
   <Navbar />
+  <SideNav />
   <Hero />
   <LogoBand />
   <FeaturedWork />
