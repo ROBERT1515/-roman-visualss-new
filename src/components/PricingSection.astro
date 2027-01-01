@@ -20,11 +20,11 @@
  *     propio Navbar.
  *   - El conmutador mensual/anual del original también se descarta: cada
  *     tarjeta muestra un único importe.
- *   - El botón de play con el modal de vídeo, el acordeón "What is included
- *     in this plan" y la pastilla del plan del original se han quitado: cada
- *     tarjeta es plan (el nombre), precio, su letra pequeña (`note`, p. ej.
- *     "*sin voice over") y CTA, y el tamaño de la tarjeta está ajustado a ese
- *     contenido (lg:min-h-[300px]).
+ *   - El botón de play con el modal de vídeo y la pastilla del plan del
+ *     original se han quitado: cada tarjeta es plan (el nombre), precio, su
+ *     letra pequeña (`note`, p. ej. "*sin voice over"), la lista de lo que
+ *     incluye (`includes`, siempre visible) y CTA. En escritorio las dos
+ *     tarjetas miden lo mismo y los botones quedan alineados.
  *
  * TODO el contenido de la sección (titular, notas, planes, precios y botones)
  * vive en src/data/pricing.json: ahí están el titular, las dos notas que van
@@ -62,6 +62,8 @@ interface PricingPlan {
   price: PlanPrice;
   /** Tarjeta destacada (verde de marca, texto crema). */
   featured?: boolean;
+  /** Lo que incluye el plan, una línea por elemento. */
+  includes?: string[];
   cta: { label: string; href: string };
 }
 
@@ -100,9 +102,9 @@ const { heading, notes, plans } = pricing as PricingData;
     </div>
 
     <!-- Tarjetas: una columna hasta lg (con más aire entre ellas para que
-         quepan los hilos) y dos columnas desde lg, alineadas arriba. -->
+         quepan los hilos) y dos columnas de igual altura desde lg. -->
     <div
-      class="mx-auto mt-7 grid max-w-[26rem] grid-cols-1 items-start gap-[90px] pt-[70px] lg:max-w-[58rem] lg:grid-cols-2 lg:gap-10"
+      class="mx-auto mt-7 grid max-w-[26rem] grid-cols-1 items-stretch gap-[90px] pt-[70px] lg:max-w-[58rem] lg:grid-cols-2 lg:gap-10"
     >
       {
         plans.map((plan) => {
@@ -117,7 +119,7 @@ const { heading, notes, plans } = pricing as PricingData;
             >
               <div class="pricing-string" aria-hidden="true" />
               <article
-                class={`pricing-card flex flex-col p-7 text-center lg:min-h-[300px] ${toggle(
+                class={`pricing-card flex h-full flex-col p-7 text-center sm:p-9 ${toggle(
                   "pricing-card--forest text-cream",
                   "pricing-card--glass text-ink"
                 )}`}
@@ -153,13 +155,46 @@ const { heading, notes, plans } = pricing as PricingData;
 
                 {plan.note && (
                   <p
-                    class={`text-sm ${toggle(
+                    class={`mb-6 text-sm ${toggle(
                       "text-cream/90",
                       "text-ink-soft"
                     )}`}
                   >
                     {plan.note}
                   </p>
+                )}
+
+                {plan.includes && (
+                  <div
+                    class={`mb-8 border-t pt-6 text-left ${toggle(
+                      "border-cream/30",
+                      "border-ink/15"
+                    )}`}
+                  >
+                    <p class="text-sm font-semibold">What's included</p>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                      {plan.includes.map((item) => (
+                        <li class="flex items-start gap-3">
+                          <svg
+                            class={`mt-0.5 h-4 w-4 shrink-0 ${toggle(
+                              "text-cream",
+                              "text-forest"
+                            )}`}
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3 8.5 6.5 12 13 4.5" />
+                          </svg>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
 
                 <a

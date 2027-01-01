@@ -33,6 +33,7 @@ const { bgImage, bgVideo = `${import.meta.env.BASE_URL}original-69f121f04196b65f
         loop
         playsinline
         preload="metadata"
+        poster={`${import.meta.env.BASE_URL}hero-poster.jpg`}
       />
     )}
     {bgImage && !bgVideo && <img src={bgImage} alt="" />}
@@ -44,7 +45,7 @@ const { bgImage, bgVideo = `${import.meta.env.BASE_URL}original-69f121f04196b65f
         I am the only option
       </span>
       <span class="text-metal block text-5xl font-semibold sm:text-7xl">
-        for you problem
+        for your problem
       </span>
     </h1>
   </div>
