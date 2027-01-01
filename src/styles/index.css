@@ -13,6 +13,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Sin anclaje de scroll: si no, la página salta al abrir el desplegable
+     de precios y el botón se mueve de debajo del cursor. */
+  overflow-anchor: none;
 }
 
 body {

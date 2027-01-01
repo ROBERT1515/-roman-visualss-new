@@ -23,8 +23,8 @@
  *   - El botón de play con el modal de vídeo y la pastilla del plan del
  *     original se han quitado: cada tarjeta es plan (el nombre), precio, su
  *     letra pequeña (`note`, p. ej. "*sin voice over"), la lista de lo que
- *     incluye (`includes`, siempre visible) y CTA. En escritorio las dos
- *     tarjetas miden lo mismo y los botones quedan alineados.
+ *     incluye (`includes`, plegada tras el botón "What's included?") y CTA.
+ *     Cada tarjeta se abre por separado y crece sin estirar a la otra.
  *
  * TODO el contenido de la sección (titular, notas, planes, precios y botones)
  * vive en src/data/pricing.json: ahí están el titular, las dos notas que van
@@ -102,9 +102,9 @@ const { heading, notes, plans } = pricing as PricingData;
     </div>
 
     <!-- Tarjetas: una columna hasta lg (con más aire entre ellas para que
-         quepan los hilos) y dos columnas de igual altura desde lg. -->
+         quepan los hilos) y dos columnas desde lg, alineadas arriba. -->
     <div
-      class="mx-auto mt-7 grid max-w-[26rem] grid-cols-1 items-stretch gap-[90px] pt-[70px] lg:max-w-[58rem] lg:grid-cols-2 lg:gap-10"
+      class="mx-auto mt-7 grid max-w-[26rem] grid-cols-1 items-start gap-[90px] pt-[70px] lg:max-w-[58rem] lg:grid-cols-2 lg:gap-10"
     >
       {
         plans.map((plan) => {
@@ -119,7 +119,7 @@ const { heading, notes, plans } = pricing as PricingData;
             >
               <div class="pricing-string" aria-hidden="true" />
               <article
-                class={`pricing-card flex h-full flex-col p-7 text-center sm:p-9 ${toggle(
+                class={`pricing-card flex flex-col p-7 text-center sm:p-9 ${toggle(
                   "pricing-card--forest text-cream",
                   "pricing-card--glass text-ink"
                 )}`}
@@ -166,15 +166,25 @@ const { heading, notes, plans } = pricing as PricingData;
 
                 {plan.includes && (
                   <div
-                    class={`mb-8 border-t pt-6 text-left ${toggle(
+                    class={`mb-6 border-y text-left ${toggle(
                       "border-cream/30",
                       "border-ink/15"
                     )}`}
                   >
-                    <p class="text-sm font-semibold">What's included</p>
-                    <ul class="mt-4 space-y-2.5 text-sm">
-                      {plan.includes.map((item) => (
-                        <li class="flex items-start gap-3">
+                    <button
+                      type="button"
+                      class="pricing-toggle"
+                      aria-expanded="false"
+                      aria-controls={`included-${plan.id}`}
+                      data-pricing-toggle
+                    >
+                      What's included?
+                      <span class="pricing-toggle-icon" aria-hidden="true" />
+                    </button>
+                    <div id={`included-${plan.id}`} class="pricing-panel">
+                    <ul class="pricing-list text-sm">
+                      {plan.includes.map((item, i) => (
+                        <li class="flex items-start gap-3" style={`--i:${i}`}>
                           <svg
                             class={`mt-0.5 h-4 w-4 shrink-0 ${toggle(
                               "text-cream",
@@ -194,6 +204,7 @@ const { heading, notes, plans } = pricing as PricingData;
                         </li>
                       ))}
                     </ul>
+                    </div>
                   </div>
                 )}
 
@@ -214,3 +225,24 @@ const { heading, notes, plans } = pricing as PricingData;
     </div>
   </div>
 </section>
+
+<!-- Sin JavaScript el botón no funciona: la lista se muestra abierta. -->
+<noscript>
+  <style is:inline>
+    .pricing-panel { grid-template-rows: 1fr !important; visibility: visible !important; }
+    .pricing-list > li { opacity: 1 !important; transform: none !important; }
+    .pricing-toggle-icon { display: none; }
+  </style>
+</noscript>
+
+<script>
+  // Solo cambia aria-expanded: la animación la hace pricing.css.
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-pricing-toggle]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+      });
+    });
+</script>
