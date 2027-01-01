@@ -23,6 +23,7 @@ body {
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);
+  font-size: var(--text-body);
   letter-spacing: var(--tracking-tight);
   -webkit-font-smoothing: antialiased;
 }

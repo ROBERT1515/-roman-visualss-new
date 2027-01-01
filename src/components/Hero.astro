@@ -1,8 +1,8 @@
 ---
 // Titular partido en palabras: cada una entra y sale por separado.
 const lines = [
-  { text: "I am the only option", class: "text-4xl font-medium sm:text-6xl" },
-  { text: "for your problem", class: "text-5xl font-semibold sm:text-7xl" },
+  { text: "I am the only option", class: "text-title font-medium min-[820px]:text-display" },
+  { text: "for your problem", class: "text-display font-semibold min-[820px]:text-hero" },
 ].map((line, n, all) => ({
   class: line.class,
   words: line.text.split(" ").map((word, i) => ({
@@ -34,7 +34,7 @@ const lines = [
 >
   <canvas class="hero-pixels" aria-hidden="true"></canvas>
 
-  <div class="hero-copy relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
+  <div class="hero-copy relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10">
     <h1 class="font-display leading-[1.05] tracking-tight">
       {
         lines.map((line) => (

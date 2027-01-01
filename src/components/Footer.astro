@@ -16,7 +16,7 @@ const links = [
   <div class="mx-auto max-w-6xl border-t border-ink-faint/20 pt-12 sm:pt-16">
     <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <p class="font-display text-4xl leading-[1.05] font-semibold text-ink sm:text-5xl">
+        <p class="font-display text-title leading-[1.05] font-semibold text-ink">
           Ronald
         </p>
         <p class="mt-2 text-ink-soft">Motion designer for AI platforms</p>
@@ -24,7 +24,7 @@ const links = [
       </div>
 
       <nav aria-label="Footer">
-        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft sm:flex-col sm:text-right">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-body text-ink-soft sm:flex-col sm:text-right">
           {
             links.map(({ label, href, external }) => (
               <li>
@@ -43,7 +43,7 @@ const links = [
       </nav>
     </div>
 
-    <p class="mt-12 text-xs text-ink-soft sm:mt-16">
+    <p class="mt-12 text-body text-ink-soft sm:mt-16">
       © {year} Romanvisuals. All rights reserved.
     </p>
 

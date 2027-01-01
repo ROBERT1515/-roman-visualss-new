@@ -35,11 +35,11 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
     class="relative mx-auto grid max-w-6xl gap-16 sm:grid-cols-2 sm:items-center sm:gap-24"
   >
     <div>
-      <h2 data-fx-zoom class="font-display text-metal leading-[1.05] text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h2 data-fx-zoom class="font-display text-metal leading-[1.05] text-title font-semibold tracking-tight lg:text-display">
         LET'S WORK
         <span class="block">TOGETHER.</span>
       </h2>
-      <p class="mt-6 max-w-sm text-sm leading-relaxed text-ink-soft">
+      <p class="mt-6 max-w-sm text-body leading-relaxed text-ink-soft">
         For inquiries, project proposals, or collaboration opportunities,
         please reach out via the form.
       </p>
@@ -388,7 +388,7 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-body);
     color: var(--color-ink-soft);
   }
 
@@ -406,7 +406,7 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
   }
 
   .youform-guard[data-state="loading"] .youform-state-msg {
-    font-size: 0.6875rem;
+    font-size: var(--text-body);
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -457,7 +457,7 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
     border-radius: 9999px;
     border: 1px solid rgba(47, 91, 65, 0.35);
     padding: 0.45rem 1.25rem;
-    font-size: 0.75rem;
+    font-size: var(--text-body);
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--color-forest);
@@ -484,7 +484,7 @@ const YOUFORM_FORM_URL = `${YOUFORM_BASE_URL}/forms/${YOUFORM_FORM_ID}`;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--color-forest);
     text-decoration: underline;
