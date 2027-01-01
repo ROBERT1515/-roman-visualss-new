@@ -135,7 +135,7 @@
 
 .pricing-card--forest {
   color: var(--color-cream);
-  background-color: rgba(47, 91, 65, 0.5);
+  background-color: rgba(47, 91, 65, 0.82);
 }
 
 /* Al esmerilarse el tinte se aviva (en One UI el material va más cargado que
@@ -147,7 +147,7 @@
 
 .pricing-card--forest:hover,
 .pricing-card--forest:focus-within {
-  background-color: rgba(47, 91, 65, 0.6);
+  background-color: rgba(47, 91, 65, 0.88);
 }
 
 /* ---------- Halo de fondo ---------- */

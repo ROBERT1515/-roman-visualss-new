@@ -16,7 +16,7 @@ src/
     Navbar.astro                 Portfolio / Calendar / Contact
     Hero.astro                   Banner principal + fondo opcional (imagen/vídeo)
     LogoBand.astro                Franja "COLLABORATED WITH" (marquee en bucle)
-    FeaturedWork.astro           "MOTION DESIGNER FOR AI PLATAFORM"
+    FeaturedWork.astro           "MOTION DESIGNER FOR AI PLATFORMS"
     PricingSection.astro         Precios: palabra gigante, conmutador mensual/anual y 3 tarjetas
     CalendarModal.astro          Modal de disponibilidad con Google Calendar API — sin usar ahora mismo
     ContactSection.astro         Embed del formulario de Youform + animación de aparición
