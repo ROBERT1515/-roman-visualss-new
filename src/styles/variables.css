@@ -27,6 +27,18 @@
   --text-hero: calc(var(--text-display) * var(--golden));
   --text-giant: calc(var(--text-hero) * var(--golden));
 
+  /* Espacios en la misma proporción: × 1,618 desde el cuerpo de texto.
+     Se usan como p-g3, mt-g5, gap-g2…
+       g0 5,3 · g1 8,7 · g2 14 · g3 22,7 · g4 36,7 · g5 59,3 · g6 96 · g7 155 px */
+  --spacing-g2: var(--text-body);
+  --spacing-g1: calc(var(--spacing-g2) / var(--golden));
+  --spacing-g0: calc(var(--spacing-g1) / var(--golden));
+  --spacing-g3: var(--text-lead);
+  --spacing-g4: var(--text-title);
+  --spacing-g5: var(--text-display);
+  --spacing-g6: var(--text-hero);
+  --spacing-g7: var(--text-giant);
+
   /* Tracking -20 (milésimas de em) en todo el sitio */
   --tracking-tight: -0.02em;
 

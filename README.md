@@ -10,17 +10,17 @@ src/
   styles/
     variables.css               Variables/tokens (@theme): colores, fuentes
     fonts.css                   SF Pro en Apple, Inter en el resto
-    pricing.css                 Estilos propios de la sección de precios (word, hilo, balanceo)
+    pricing.css                 Estilos propios de la sección de precios (word, tabla, botones)
     index.css                   Une tailwind + variables + fonts + estilos de bloque
   components/
     Navbar.astro                 Portfolio / Calendar / Contact
     Hero.astro                   Portada con nubes de píxeles (scripts/pixelHero.ts)
     LogoBand.astro                Franja "COLLABORATED WITH" (marquee en bucle)
     FeaturedWork.astro           "MOTION DESIGNER FOR AI PLATFORMS"
-    PricingSection.astro         Precios: palabra gigante, conmutador mensual/anual y 3 tarjetas
+    PricingSection.astro         Precios: palabra gigante y tabla de paquetes
     CalendarModal.astro          Modal de disponibilidad con Google Calendar API — sin usar ahora mismo
     ContactSection.astro         Embed del formulario de Youform + animación de aparición
-    Footer.astro                 Nombre, redes, enlaces y nombre gigante de píxeles
+    Footer.astro                 Nombre, enlaces y nombre gigante de píxeles
   pages/index.astro              Ensambla todas las secciones
 ```
 
@@ -90,4 +90,5 @@ dominio en la consola de Google Cloud.
 - El fondo punteado del footer usa `.dot-grid` (radial-gradient repetido).
 - Tipografía: stack nativo del sistema; en dispositivos Apple utiliza **SF Pro / San Francisco**.
 - El formulario de contacto es un embed de **Youform** (iframe) dentro de una tarjeta sin fondo: aparece con un fade + subida suave al entrar en pantalla y tiene estados propios de carga, error y reintento. Los campos y sus validaciones se configuran en el dashboard de Youform.
-- La sección de precios (`PricingSection.astro`) adapta un diseño de tarjetas colgando de un hilo a la paleta del sitio: la palabra gigante usa el metal desvanecido, la tarjeta destacada se invierte a verde de marca y el conmutador mensual/anual reescribe los precios desde sus `data-price-*`. Los degradados, el hilo y el balanceo viven en `src/styles/pricing.css`.
+- La sección de precios (`PricingSection.astro`) es una tabla con una columna por paquete. Precios y listas se editan en `src/data/pricing.json`; el acabado vive en `src/styles/pricing.css`.
+- Los tamaños de letra (`--text-*`) y los espacios (`--spacing-g*`) siguen la proporción áurea y se definen en `src/styles/variables.css`.

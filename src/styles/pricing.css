@@ -1,17 +1,14 @@
 /* ============================================================
    pricing.css — sección de precios (PricingSection.astro)
-   Solo lo que Tailwind no cubre bien: el degradado de la palabra
-   gigante, el hilo del que cuelgan las tarjetas, el balanceo de
-   llegada, el acabado de las tarjetas y el halo de fondo. Los
-   colores salen siempre de variables.css. Se importa desde
-   index.css.
+   La palabra gigante, la tabla de paquetes y sus botones.
+   Los colores, tamaños y espacios salen de variables.css.
+   Se importa desde index.css.
    ============================================================ */
 
 /* ---------- Palabra gigante ---------- */
 
 /* "Pricing" con el metal del sitio (claro arriba → oscuro abajo) pero
-   desvaneciéndose hacia abajo, para que las tarjetas parezcan colgar
-   por delante del titular. */
+   desvaneciéndose hacia abajo. */
 .pricing-word {
   background-image: linear-gradient(
     180deg,
@@ -24,146 +21,157 @@
   color: transparent;
 }
 
-/* ---------- Tarjetas colgando de un hilo ---------- */
+/* ---------- Tabla de paquetes ---------- */
 
-/* El hilo sale del borde superior de la tarjeta y se desvanece hacia
-   arriba (position: absolute respecto al contenedor de la tarjeta). */
-.pricing-string {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 1px;
-  height: 70px;
-  background: linear-gradient(
-    rgba(167, 171, 163, 0),
-    rgba(167, 171, 163, 0.55)
-  );
+/* Un solo panel con las columnas unidas. En escritorio cada columna es un
+   rectángulo áureo (alto ≈ ancho × 1,618); en móvil van una sobre otra. */
+.plans {
+  display: grid;
+  max-width: 24rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--spacing-g3);
+  background: #e9ede5;
+  color: var(--color-ink);
 }
 
-/* La tarjeta destacada cuelga de un hilo verde, algo más grueso. */
-.pricing-featured .pricing-string {
-  width: 2px;
-  background: linear-gradient(rgba(47, 91, 65, 0), var(--color-forest));
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-g4);
 }
 
-/* Balanceo de llegada: la tarjeta oscila como un péndulo al aparecer y se
-   detiene del todo. No debe quedarse en bucle ni con un giro puesto: un texto
-   girado se dibuja remuestreado y se ve borroso. La clase la pone el script
-   de PricingSection.astro. */
-.pricing-sway {
-  transform-origin: 50% -70px;
-}
-
-.pricing-sway.is-arriving {
-  animation: pricing-sway 2.4s ease-in-out;
-}
-
-.pricing-sway.is-arriving:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-@keyframes pricing-sway {
-  0% {
-    transform: rotate(0deg);
-  }
-  18% {
-    transform: rotate(-1.6deg);
-  }
-  42% {
-    transform: rotate(1deg);
-  }
-  64% {
-    transform: rotate(-0.5deg);
-  }
-  84% {
-    transform: rotate(0.18deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-/* ---------- Tarjetas ---------- */
-
-/* Fondos opacos y sin backdrop-filter: así el texto se dibuja directamente a
-   la resolución de la pantalla. */
-.pricing-card {
-  position: relative;
-  isolation: isolate;
-  border-radius: 2.75rem;
-  border: 1px solid;
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s ease,
-    background-color 0.5s ease;
-}
-
-/* Reflejo de luz en las esquinas. */
-.pricing-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-/* Hover: la tarjeta se levanta. Sin escala, que también difumina el texto. */
-.pricing-card:hover,
-.pricing-card:focus-within {
-  transform: translateY(-8px);
-}
-
-.pricing-card--glass {
-  background-color: #e9ede5;
-  border-color: #fff;
-  box-shadow:
-    0 0 0 1px rgba(75, 79, 73, 0.08),
-    0 14px 32px rgba(31, 36, 31, 0.14);
-}
-
-.pricing-card--glass::after {
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0) 32%
-  );
-}
-
-.pricing-card--forest {
+.plan.is-featured {
+  background: var(--color-forest);
   color: var(--color-cream);
-  background-color: var(--color-forest);
-  border-color: #5d8a6d;
-  box-shadow: 0 16px 36px rgba(31, 52, 40, 0.3);
 }
 
-.pricing-card--forest::after {
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0) 32%
-  );
+.plan-name {
+  font-size: var(--text-lead);
+  line-height: 1.3;
+  font-weight: 600;
 }
 
-.pricing-card--glass:hover,
-.pricing-card--glass:focus-within {
-  background-color: #f6f8f3;
-  box-shadow:
-    0 0 0 1px rgba(75, 79, 73, 0.08),
-    0 26px 50px rgba(31, 36, 31, 0.2);
+.plan-price {
+  margin-top: var(--spacing-g2);
+  font-size: var(--text-title);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-forest);
 }
 
-.pricing-card--forest:hover,
-.pricing-card--forest:focus-within {
-  background-color: #2a533b;
-  box-shadow: 0 28px 54px rgba(31, 52, 40, 0.4);
+.is-featured .plan-price {
+  color: inherit;
 }
 
-/* ---------- Botón de la tarjeta ---------- */
+.plan-suffix {
+  margin-left: 0.25rem;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-ink);
+}
 
-/* Sin relleno: toma el color exacto de la tarjeta (también en hover) y solo
+.is-featured .plan-suffix {
+  color: inherit;
+}
+
+.plan .pricing-cta {
+  margin-top: var(--spacing-g4);
+}
+
+.plan-list {
+  margin-top: var(--spacing-g4);
+}
+
+.plan-extends {
+  margin-bottom: var(--spacing-g2);
+  font-weight: 600;
+}
+
+.plan-list ul {
+  display: grid;
+  gap: var(--spacing-g2);
+}
+
+.plan-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-g1);
+}
+
+.plan-list svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  fill: var(--color-forest);
+}
+
+.plan-list path {
+  fill: none;
+  stroke: #e9ede5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-featured svg {
+  fill: var(--color-cream);
+}
+
+.is-featured path {
+  stroke: var(--color-forest);
+}
+
+.plan-list .is-missing {
+  color: var(--color-ink-soft);
+}
+
+.is-missing svg {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.25;
+}
+
+.is-missing path {
+  stroke: inherit;
+}
+
+@media (min-width: 640px) {
+  .plans {
+    grid-template-columns: 1fr 1fr;
+    max-width: 38.2rem;
+  }
+
+  .plan .pricing-cta {
+    padding-block: var(--spacing-g1);
+  }
+}
+
+/* Aparición en cascada (clases de PricingSection.astro) */
+.plans.is-reveal :is(li, .plan-extends) {
+  opacity: 0;
+  transition: opacity 0.6s ease calc(var(--i) * 62ms);
+}
+
+.plans.is-reveal.is-visible :is(li, .plan-extends) {
+  opacity: 1;
+}
+
+/* ---------- Botón ---------- */
+
+/* Sin relleno: toma el color exacto de su columna y solo
    lo separa de ella la sombra, que no se pinta por dentro del botón. */
 .pricing-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: var(--spacing-g2) var(--spacing-g0);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-forest);
   --cta-shadow: 31, 36, 31;
   --cta-near: 0.1;
   --cta-far: 0.14;
@@ -176,7 +184,8 @@
 }
 
 /* Sobre el verde la sombra necesita más fuerza para verse igual de suave. */
-.pricing-card--forest .pricing-cta {
+.is-featured .pricing-cta {
+  color: var(--color-cream);
   --cta-shadow: 8, 24, 15;
   --cta-near: 0.28;
   --cta-far: 0.34;
@@ -199,151 +208,8 @@
   outline-offset: 3px;
 }
 
-/* ---------- Desplegable "What's included?" ---------- */
-
-.pricing-toggle {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
-  font-size: var(--text-body);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pricing-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 0.5rem;
-}
-
-/* Icono "+" que pasa a "−" al abrir. */
-.pricing-toggle-icon {
-  position: relative;
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pricing-toggle-icon::before,
-.pricing-toggle-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1.75px;
-  margin-top: -0.875px;
-  border-radius: 1px;
-  background: currentColor;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pricing-toggle-icon::after {
-  transform: rotate(90deg);
-}
-
-.pricing-toggle[aria-expanded="true"] .pricing-toggle-icon {
-  transform: rotate(180deg);
-}
-
-.pricing-toggle[aria-expanded="true"] .pricing-toggle-icon::after {
-  transform: rotate(0deg);
-}
-
-/* La fila pasa de 0fr a 1fr: anima hasta la altura real de la lista.
-   visibility la saca de la lectura de pantalla mientras está cerrada. */
-.pricing-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0s 0.55s;
-}
-
-.pricing-toggle[aria-expanded="true"] + .pricing-panel {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition-delay: 0s;
-}
-
-.pricing-list {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.pricing-list > li {
-  padding-bottom: 0.625rem;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pricing-list > li:last-child {
-  padding-bottom: 1.25rem;
-}
-
-/* Al abrir, los puntos entran uno tras otro. */
-.pricing-toggle[aria-expanded="true"] + .pricing-panel .pricing-list > li {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.4s ease,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(80ms + var(--i) * 35ms);
-}
-
-/* ---------- Halo de fondo ---------- */
-
-/* Resplandor inferior de la referencia, con el verde de la marca en
-   lugar del violeta. Es decorativo: el contenedor de contenido va
-   después en el DOM, así que se pinta por encima. */
-.pricing-halo {
-  position: absolute;
-  inset: auto -10% -26% -10%;
-  height: 68vh;
-  pointer-events: none;
-  background: radial-gradient(
-      ellipse at 15% 100%,
-      rgba(47, 91, 65, 0.3),
-      rgba(47, 91, 65, 0) 58%
-    ),
-    radial-gradient(
-      ellipse at 88% 100%,
-      rgba(76, 122, 92, 0.24),
-      rgba(76, 122, 92, 0) 54%
-    ),
-    radial-gradient(
-      ellipse at 52% 78%,
-      rgba(231, 236, 227, 0.5),
-      rgba(231, 236, 227, 0) 60%
-    );
-}
-
-/* ---------- Movimiento reducido ---------- */
-
 @media (prefers-reduced-motion: reduce) {
-  .pricing-sway.is-arriving {
-    animation: none;
-  }
-
-  .pricing-cta,
-  .pricing-card,
-  .pricing-toggle-icon,
-  .pricing-toggle-icon::before,
-  .pricing-toggle-icon::after,
-  .pricing-panel,
-  .pricing-list > li,
-  .pricing-toggle[aria-expanded="true"] + .pricing-panel .pricing-list > li {
+  .pricing-cta {
     transition: none;
-  }
-
-  .pricing-card:hover,
-  .pricing-card:focus-within {
-    transform: none;
   }
 }

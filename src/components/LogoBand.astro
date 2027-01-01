@@ -16,8 +16,8 @@ const logos: Logo[] = [
 const GROUPS = 3;
 ---
 
-<section id="clients" class="bg-fade-soft py-16">
-  <div class="mx-auto max-w-6xl px-6 sm:px-10">
+<section id="clients" class="bg-fade-soft py-g5">
+  <div class="mx-auto max-w-6xl px-g2 text-center sm:px-g4">
     <p class="text-body font-medium text-ink-soft">
       COLLABORATED WITH
     </p>
@@ -27,7 +27,7 @@ const GROUPS = 3;
 
     <!-- Marquee horizontal en bucle: al llegar al extremo izquierdo,
          cada logo reaparece por el extremo derecho -->
-    <div class="logo-marquee fade-edges mt-8" aria-hidden="true">
+    <div class="logo-marquee fade-edges mt-g3" aria-hidden="true">
       <div class="logo-track">
         {Array.from({ length: GROUPS }, (_, groupIndex) => (
           <div class="logo-group">
@@ -78,7 +78,7 @@ const GROUPS = 3;
     flex-shrink: 0;
     /* Separación uniforme entre logos y también entre grupos (lo que hace
        que el salto al reiniciar el bucle sea invisible) */
-    margin-right: 4.5rem;
+    margin-right: var(--spacing-g5);
     cursor: default;
     transition:
       color 0.25s ease,
@@ -86,7 +86,7 @@ const GROUPS = 3;
   }
 
   .logo-image {
-    height: 2.5rem;
+    height: var(--spacing-g4);
     max-width: 12rem;
     width: auto;
     object-fit: contain;
