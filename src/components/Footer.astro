@@ -1,4 +1,6 @@
 ---
+import SocialLinks from "./SocialLinks.astro";
+
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +14,7 @@ const year = new Date().getFullYear();
       alt="Romanvisuals"
     />
 
-    <!-- Enlaces legales (Privacy Policy / Terms of Service / LinkedIn) eliminados -->
+    <SocialLinks />
 
     <span>© {year} Romanvisuals. All rights reserved.</span>
   </div>

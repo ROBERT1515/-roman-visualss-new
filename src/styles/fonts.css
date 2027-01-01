@@ -1,2 +1,12 @@
-/* Typography uses the visitor's native UI font stack.
-   On Apple devices this resolves to San Francisco / SF Pro. */
+/* En Apple se usa SF Pro, que ya viene en el sistema: el navegador no descarga
+   nada. En el resto se descarga Inter con eje óptico (opsz), que en tamaños
+   grandes toma la forma "Display". Solo el juego latino (inglés y español),
+   un único archivo de 75 KB. Licencia OFL. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2")
+    format("woff2-variations");
+}

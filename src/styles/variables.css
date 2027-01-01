@@ -5,11 +5,16 @@
    ============================================================ */
 
 @theme {
-  /* Tipografías: stack nativo del sistema (SF Pro en dispositivos Apple) */
+  /* Tipografías: SF Pro Display donde el sistema la trae (Apple). Su licencia
+     no permite servirla como fuente web, así que en Windows, Android y Linux
+     se usa Inter, de dibujo muy parecido (se carga en fonts.css). */
   --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    "SF Pro Text", "Inter Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body: "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    "SF Pro Text", "Inter Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Tracking -20 (milésimas de em) en todo el sitio */
+  --tracking-tight: -0.02em;
 
   /* Colores base */
   --color-ink: #4b4f49;
